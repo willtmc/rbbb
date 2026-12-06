@@ -40,7 +40,7 @@ into the gem's trusted publisher and adds the maintainer as an owner.
      uploads the exact published `.gem` artifact.
    - `github-release` (`contents: write`, `release` environment): attaches that
      exact `.gem` artifact and SHA-256 checksum to the matching GitHub release
-     (marking non-stable builds as prereleases with the non-production warning).
+     (marking pre-1.0 builds as prereleases with a pre-1.0 compatibility notice).
 8. Read back the RubyGems version, owners, metadata links, installed package,
    GitHub release, artifact checksum, and tag target.
 

@@ -9,8 +9,9 @@ These rules apply to automated contributors working in this repository.
   a requirement for compatible implementations.
 - Do not describe the initials as an acronym or assign them an official
   expansion.
-- Do not claim production readiness before the maintainers explicitly declare
-  it.
+- RBBB is used in production for live timed online auctions (pre-1.0). Do not
+  claim 1.0 API stability or certify external host deployments before the
+  maintainers explicitly declare them.
 
 ## Clean-room provenance
 

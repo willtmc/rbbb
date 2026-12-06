@@ -1,6 +1,7 @@
 # Support
 
-RBBB is in early development and is not supported for live auctions.
+RBBB is a pre-1.0 open-source project used in production for live timed online
+auctions. Community support is best-effort:
 
 - Use GitHub Discussions for questions, design exploration, and implementation
   help.
@@ -8,5 +9,4 @@ RBBB is in early development and is not supported for live auctions.
 - Use private vulnerability reporting for security issues.
 
 The project currently has no paid support channel, uptime commitment, or
-response-time service level. A public response in Discussions is not approval
-to use the software in production.
+response-time service level.

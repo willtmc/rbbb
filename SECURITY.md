@@ -2,8 +2,9 @@
 
 ## Supported versions
 
-RBBB has not made a production-ready release. No version is currently supported
-for live bidding.
+RBBB is pre-1.0. The `0.2.x` line on `main` is actively used in production for
+live timed online auctions and receives security fixes. The published
+`0.1.0.pre.3` prerelease is legacy and does not receive fixes.
 
 ## Reporting a vulnerability
 

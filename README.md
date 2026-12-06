@@ -4,9 +4,11 @@ Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fi
 
 **A deterministic, auditable auction bidding engine.**
 
-> [!WARNING]
-> RBBB is in its initial design phase. It is not production ready and must not
-> be used to accept or resolve live bids.
+> [!NOTE]
+> RBBB is used in production for live timed online auctions. The specification
+> and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.0.pre.1`), so breaking
+> changes may still occur between minor versions; embedding applications remain
+> responsible for persistence, authentication, concurrency, and operations.
 
 R Triple B is an open-source project for specifying and implementing auction
 bidding behavior. The project separates the behavior of the standard from the
@@ -51,36 +53,31 @@ framework and persistence concerns do not belong inside the auction rules.
 
 ## Current status
 
-RFC 0001 defines timed online proxy bidding; RFC 0005 replaces its pricing and
-tie rules with the fixed ladder. Both are backed by
-the language-neutral conformance suite. The Ruby reference engine runs every
-timed-proxy scenario in that suite. This completes the behavior exercised by
-the initial RFC suite, not the persistence, API, security, or operational work
-required for production. The matching command, event, rejection,
-configuration, and state schemas are experimental rather than a stable
-compatibility promise. Anything marked `draft` may still change before the
-first stable release.
+RBBB is used in production for live timed online auctions.
 
-The optional RFC 0004 linked soft-close reference implementation is also complete
-in source, including durable host and authorized snapshot-recovery examples.
-See its [integration and acceptance guide](docs/live-scheduling-implementation.md).
-It is unreleased and does not certify a live service; the published evaluation
-gem below predates this coordinator.
+RFC 0001 defines timed online proxy bidding; RFC 0005 replaces its pricing and
+tie rules with the fixed ladder. Both are backed by the language-neutral
+conformance suite, and the Ruby reference engine passes every timed-proxy
+scenario in that suite. The optional RFC 0004 linked soft-close reference
+implementation is also complete in source, including durable host and
+authorized snapshot-recovery examples; see its
+[integration and acceptance guide](docs/live-scheduling-implementation.md).
+
+RBBB is a pure decision engine, not a hosted service—embedding applications
+provide persistence, HTTP/real-time transport, authentication, and operations.
+The matching command, event, rejection, configuration, and state schemas are
+still pre-1.0 (`0.2.0-draft`, marked `experimental`) rather than a 1.0
+compatibility promise, so anything marked `draft` may still change before the
+first stable release.
 
 See [ROADMAP.md](ROADMAP.md), [docs/architecture.md](docs/architecture.md), and
 [specification/README.md](specification/README.md) for the planned path.
 
-## Evaluate the Ruby gem
+## Using the Ruby gem
 
-The reference engine is packaged as the pre-stable `rbbb` gem. Install the
-published legacy evaluation build from RubyGems.org with an exact prerelease version.
-This version predates the fixed ladder:
-
-```sh
-gem install rbbb --version 0.1.0.pre.3
-```
-
-To build the fixed-ladder version from a reviewed current checkout (not yet published):
+The reference engine is packaged as the pre-1.0 `rbbb` gem. Current production
+deployments pin a reviewed source commit on the `0.2` fixed-ladder line (not
+yet published to RubyGems.org), or build the gem from source:
 
 ```sh
 cd ruby/engine
@@ -89,13 +86,21 @@ gem build rbbb.gemspec
 gem install ./rbbb-0.2.0.pre.1.gem
 ```
 
+A legacy `0.1` prerelease build (predating the fixed ladder and live scheduling
+coordinator) is also published on RubyGems.org:
+
+```sh
+gem install rbbb --version 0.1.0.pre.3
+```
+
 The `rbbb` gem itself has zero runtime dependencies. Running `bundle install`
 in `ruby/engine` installs `sqlite3` as a development dependency so you can run
 the durable host examples and their tests.
 
-This artifact is for evaluation and historical replay only. It is not a hosted
-service and must not be used to accept or resolve live bids. See the
-[Ruby engine guide](ruby/engine/README.md) for installation and usage, or the
+The `rbbb` gem is a pure decision engine, not a hosted service; embedding
+applications provide their own persistence, authentication, transport, and
+operational controls. See the [Ruby engine guide](ruby/engine/README.md) for
+installation and usage, or the
 [GitHub releases](https://github.com/willtmc/rbbb/releases) for downloadable
 artifacts and checksums.
 
@@ -117,14 +122,13 @@ conformance materials, reference implementation, examples, and associated
 documentation in this repository use the same license unless a file says
 otherwise.
 
-## Fixed ladder evaluation (0.2)
+## Fixed bid ladder (0.2)
 
 Odd maxima are retained, but only published ladder amounts can execute. There
 are no cut bids. Run `ruby -I ruby/engine/lib examples/fixed_bid_ladder.rb` to see
 the bidder notice. [RFC 0005](rfcs/0005-fixed-bid-ladder.md) defines the accepted
 change and [the contract](specification/fixed-bid-ladder.md) defines its boundaries.
-This is an incompatible experimental version, not a production-readiness claim.
-The preserved 0.1 baseline is commit
+The `0.2` line is incompatible with the `0.1` baseline. The preserved `0.1` baseline is commit
 `636ca5f104a64bb947c6cc77539d0066a5b559db`; its source tree equals the earlier
 validation pin `cc1bc909c2390ea95811f4042ea7f54541e15edd`. Keep old auctions and
 replays pinned to that engine; do not restore their snapshots into 0.2.

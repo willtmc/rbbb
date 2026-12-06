@@ -1,11 +1,11 @@
 # Live scheduling reference implementation
 
-The bounded RFC 0004 reference implementation is complete for source-based
-synthetic evaluation: mutable linked closing groups, registration, linked bid
-extensions, independent per-unit outcomes, durable command ordering and
-snapshot-first recovery. This completes the engine work in issue #45.
-It does not certify a deployment, publish a release or authorize live bidding.
-The baseline RFC 0001 engine and its advertised capabilities remain unchanged.
+The bounded RFC 0004 reference implementation is complete in source: mutable
+linked closing groups, registration, linked bid extensions, independent
+per-unit outcomes, durable command ordering and snapshot-first recovery. This
+completes the engine work in issue #45. The pure engine does not certify an
+external host deployment or publish a RubyGems release; embedding deployments
+own persistence, authentication, concurrency and operations.
 
 Governing rules: [AGENTS.md](../AGENTS.md), [RFC 0004](../rfcs/0004-flexible-live-scheduling.md),
 its accepted [service contract](../rfcs/proposals/flexible-live-scheduling/service-contract.md),
@@ -50,9 +50,9 @@ not recheck live execution permissions.
 coordinator. This source tree carries `RBBB::VERSION = "0.2.0.pre.1"`
 (`SPECIFICATION_VERSION = "0.2.0-draft"`), while `0.1.0.pre.3` remains the
 latest published RubyGems prerelease. Pin a reviewed source commit (and the
-`ruby/engine` gemspec) for evaluation, or wait for a separately approved
-prerelease. The SQLite examples are repository files, not gem contents; they
-require the development `sqlite3` dependency.
+`ruby/engine` gemspec), or wait for a separately approved prerelease. The SQLite
+examples are repository files, not gem contents; they require the development
+`sqlite3` dependency.
 
 ## Durable host and authorized snapshots
 
@@ -134,5 +134,6 @@ actual database concurrency/load limits, authenticated archive/restore workflow,
 and any notification delivery plan/evidence. Snapshot-first recovery is the
 accepted path; incremental streaming is not a prerequisite. External historical
 source-data capture and translation are integration work, not engine semantics.
-No production readiness, pilot authorization, release or real-data parity is
-claimed by this reference implementation.
+Passing the reference suite verifies engine behavior only; each embedding
+deployment remains responsible for verifying its own host boundaries and
+operational readiness.

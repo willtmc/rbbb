@@ -3,9 +3,11 @@
 This directory contains the pure-Ruby reference implementation of the RBBB
 specification.
 
-> [!WARNING]
-> The gem is an early RFC 0001 implementation. It is not production ready and
-> must not be used in a live auction.
+> [!NOTE]
+> This engine is used in production for live timed online auctions. It is still
+> pre-1.0 (`0.2.0.pre.1`), so breaking changes may still occur between minor
+> versions; embedding applications remain responsible for persistence,
+> networking, authentication, and operations.
 
 The engine will remain independent of Rails, databases, HTTP, jobs, and
 authentication. Its public decision boundary is:
@@ -181,24 +183,17 @@ for precise API and evidence. Deployment certification remains separate.
 
 The published `0.1.0.pre.3` RubyGems prerelease does not contain this
 coordinator. Source currently carries `RBBB::VERSION = "0.2.0.pre.1"`
-(`SPECIFICATION_VERSION = "0.2.0-draft"`), which has not yet been published:
-pin a reviewed source commit for evaluation, or wait for a separately approved
-prerelease. No live bidding or capability-advertisement permission follows from
-passing the reference suite.
+(`SPECIFICATION_VERSION = "0.2.0-draft"`), which has not yet been published to
+RubyGems.org: pin a reviewed source commit (as current production deployments
+do), or wait for a separately approved prerelease. Passing the reference suite
+verifies engine behavior only; embedding deployments remain responsible for
+persistence, authentication, concurrency, and operations.
 
-## Install the evaluation gem
+## Install the Ruby gem
 
-Published version `0.1.0.pre.3` is a legacy experimental evaluation package
-that predates the fixed ladder. It has no runtime
-dependencies and supports Ruby 3.2 and newer. Install the exact prerelease from
-RubyGems.org:
-
-```sh
-gem install rbbb --version 0.1.0.pre.3
-ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
-```
-
-To build the fixed-ladder version from a reviewed current checkout (not yet published):
+Current `0.2` deployments pin a reviewed source commit with Bundler (referencing
+`glob: "ruby/engine/*.gemspec"`) or build locally from source (not yet published
+to RubyGems.org):
 
 ```sh
 cd ruby/engine
@@ -208,7 +203,16 @@ gem install ./rbbb-0.2.0.pre.1.gem
 ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
 ```
 
-For local application evaluation with Bundler:
+The published `0.1.0.pre.3` prerelease on RubyGems.org is a legacy `0.1`
+package that predates the fixed ladder and live scheduling coordinator. It has
+no runtime dependencies and supports Ruby 3.2 and newer:
+
+```sh
+gem install rbbb --version 0.1.0.pre.3
+ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
+```
+
+For local application development with Bundler:
 
 ```ruby
 gem "rbbb", path: "/path/to/rbbb/ruby/engine"
@@ -219,8 +223,8 @@ the same `.gem` artifact and its SHA-256 checksum.
 
 The installed package exposes its implementation version, claimed
 specification version, and release status as `RBBB::VERSION`,
-`RBBB::SPECIFICATION_VERSION`, and `RBBB::RELEASE_STATUS`. A package version is
-not, by itself, a production-readiness or compatibility claim.
+`RBBB::SPECIFICATION_VERSION`, and `RBBB::RELEASE_STATUS`. Prerelease `0.x`
+versions do not carry a 1.0 backward-compatibility guarantee.
 
 ## Development
 

@@ -11,11 +11,11 @@ The roadmap describes intent, not a release promise.
 
 ## Phase 1: timed online proxy bidding
 
-Current checkpoint: the pure Ruby engine passes every RFC 0001 conformance
-scenario, and contract-complete experimental schemas are available for
-interoperability review. The package-verified `0.1.0.pre.3` evaluation gem is
-distributed through RubyGems.org and GitHub Releases. A stable compatibility
-decision remains before Phase 1 is complete.
+Current checkpoint: the pure Ruby engine passes every RFC 0001 and RFC 0005
+conformance scenario, and the `0.2` fixed-ladder engine is used in production
+for live timed online auctions. The legacy `0.1.0.pre.3` gem is published on
+RubyGems.org and GitHub Releases; a published `0.2`+ gem and a 1.0 schema
+compatibility decision remain before Phase 1 is complete.
 
 - Specify command ordering, increments, maximum bids, ties, reserves, opening,
   closing, and extensions.
@@ -31,11 +31,14 @@ decision remains before Phase 1 is complete.
   queries, authentication boundaries, metrics, and incident tooling.
 - Run replay, property, load, failure, and security tests.
 
-## Phase 3: controlled production proof
+## Phase 3: production operation
+
+Current checkpoint: the `0.2` Ruby reference engine is in production use for
+live timed online auctions.
 
 - Shadow a production auction system without writing bids.
 - Compare every decision and investigate every divergence.
-- Pilot a narrowly controlled auction with one authoritative bidding engine.
+- Run live auctions with RBBB as the authoritative bidding engine.
 - Publish operational findings without private or proprietary data.
 
 ## Later RFCs
@@ -57,8 +60,7 @@ Optional closing-schedule extensions are accepted and implemented in source
   host-set minimum shortening lead, and leader-change extensions). The bounded
   reference coordinator and its durable host/snapshot recovery examples are
   implemented; see the [acceptance and integration evidence](docs/live-scheduling-implementation.md).
-  Deployment certification and a separately approved release remain future work.
-  The baseline engine's behavior is unchanged and no service capability is advertised.
+  A published `0.2`+ gem release and 1.0 schema stabilization remain future work.
 
 [RFC 0005: Fixed bid ladder with arbitrary maximum authority](rfcs/0005-fixed-bid-ladder.md)
 was accepted on 2026-10-23 (`0.2.0-draft`, implemented in source), superseding
