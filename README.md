@@ -6,7 +6,7 @@ Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fi
 
 > [!NOTE]
 > RBBB is used in production for live timed online auctions. The specification
-> and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.0.pre.1`), so breaking
+> and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.0`), so breaking
 > changes may still occur between minor versions; embedding applications remain
 > responsible for persistence, authentication, concurrency, and operations.
 
@@ -75,23 +75,30 @@ See [ROADMAP.md](ROADMAP.md), [docs/architecture.md](docs/architecture.md), and
 
 ## Using the Ruby gem
 
-The reference engine is packaged as the pre-1.0 `rbbb` gem. Current production
-deployments pin a reviewed source commit on the `0.2` fixed-ladder line (not
-yet published to RubyGems.org), or build the gem from source:
+The reference engine is published on RubyGems.org as the pre-1.0 `rbbb` gem:
+
+```sh
+gem install rbbb --version 0.2.0
+```
+
+Or in a `Gemfile`:
+
+```ruby
+gem "rbbb", "~> 0.2.0"
+```
+
+To build directly from source instead:
 
 ```sh
 cd ruby/engine
 bundle exec rake package:verify
 gem build rbbb.gemspec
-gem install ./rbbb-0.2.0.pre.1.gem
+gem install ./rbbb-0.2.0.gem
 ```
 
-A legacy `0.1` prerelease build (predating the fixed ladder and live scheduling
-coordinator) is also published on RubyGems.org:
-
-```sh
-gem install rbbb --version 0.1.0.pre.3
-```
+A legacy `0.1` prerelease (`0.1.0.pre.3`, predating the fixed ladder and live
+scheduling coordinator) remains available on RubyGems.org for historical `0.1`
+replays.
 
 The `rbbb` gem itself has zero runtime dependencies. Running `bundle install`
 in `ruby/engine` installs `sqlite3` as a development dependency so you can run

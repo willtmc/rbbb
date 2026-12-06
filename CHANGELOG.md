@@ -7,9 +7,12 @@ versioned artifacts.
 
 ## Unreleased
 
-Source targets `0.2.0.pre.1` (specification `0.2.0-draft`, incompatible with
-`0.1.0-draft`). No `0.2.0.pre.1` package has been published yet; `0.1.0.pre.3`
-remains the latest published RubyGems prerelease.
+## 0.2.0 — 2026-12-06
+
+First `0.2` release (`0.2.0-draft` specification, incompatible with `0.1.0-draft`),
+reflecting production use of the Ruby reference engine for live timed online
+auctions. Keep historical `0.1` auctions and replays pinned to the `0.1`
+baseline (`636ca5f104a64bb947c6cc77539d0066a5b559db`).
 
 - Add the RFC 0002 initial closing schedule planner (`#36`): minute batches,
   arbitrary group membership, latest-member defaults, and explicit initial
@@ -25,8 +28,7 @@ remains the latest published RubyGems prerelease.
   snapshot-first recovery. Reject wrong-route commands in pure scheduling
   entrypoints and refuse missing, reordered, or conflicting native records
   during complete-commit replay. Adds behavioral, resource, process-race,
-  crash/restore, and installed-package coverage. Source-only evaluation work,
-  not a package release or live deployment.
+  crash/restore, and installed-package coverage.
 - Preserve competitive standing price when the leader raises a hidden maximum,
   including ordered reconstruction after a void (`#50`). Retain reserve
   pressure and exact-maximum tie priority when reducing back to the executed
@@ -61,6 +63,16 @@ remains the latest published RubyGems prerelease.
 - Track durable public result delivery acknowledgments (`#41`): add restart-safe
   outbox stream identity and per-consumer delivery cursors in the SQLite
   shared-group host example for receiver deduplication.
+- Reconcile docs/version metadata, remove empty placeholders, and harden CI and
+  release workflows (`#62`).
+- Harden `Engine#apply` and numeric bounds validation, fix timestamp year
+  overflow handling, and improve engine developer-experience helpers (`#63`).
+- Align privileged-event schema, fix conformance fixture and RFC drift, and
+  tighten document validators (`#64`).
+- Fix `LiveScheduling` projector/host bugs and eliminate history and coordinator
+  allocation hotspots (`#65`).
+- Update repository status, security, support, and packaging metadata to reflect
+  live production use (`#68`).
 
 ## 0.1.0.pre.3 — 2026-09-02
 

@@ -40,9 +40,11 @@ end
 
 specification = Gem::Specification.load(GEMSPEC_PATH.to_s)
 fail_verification("could not load #{GEMSPEC_PATH}") unless specification
-fail_verification("version must be a prerelease") unless specification.version.prerelease?
+unless specification.version == Gem::Version.new(RBBB::VERSION)
+  fail_verification("gemspec and runtime versions differ")
+end
 unless specification.runtime_dependencies.empty?
-  fail_verification("evaluation gem must remain free of runtime dependencies")
+  fail_verification("gem must remain free of runtime dependencies")
 end
 unless specification.files.sort == EXPECTED_FILES
   fail_verification("unexpected gem files: #{specification.files.sort.inspect}")
@@ -50,8 +52,11 @@ end
 unless specification.metadata.fetch("rbbb_specification_version") == RBBB::SPECIFICATION_VERSION
   fail_verification("gemspec and runtime specification versions differ")
 end
-unless specification.metadata.fetch("rbbb_release_status") == "experimental"
-  fail_verification("evaluation gem must remain experimental")
+unless %w[experimental pre-1.0 stable].include?(RBBB::RELEASE_STATUS)
+  fail_verification("unexpected release status: #{RBBB::RELEASE_STATUS.inspect}")
+end
+unless specification.metadata.fetch("rbbb_release_status") == RBBB::RELEASE_STATUS
+  fail_verification("gemspec and runtime release statuses differ")
 end
 release_tag = "v#{specification.version}"
 %w[changelog_uri documentation_uri source_code_uri].each do |key|
@@ -193,7 +198,7 @@ Dir.mktmpdir("rbbb-package-") do |temporary_directory|
   expected_result = {
     "version" => specification.version.to_s,
     "specification_version" => RBBB::SPECIFICATION_VERSION,
-    "release_status" => "experimental"
+    "release_status" => RBBB::RELEASE_STATUS
   }
   unless smoke_result == expected_result
     fail_verification("installed metadata differs: #{smoke_result.inspect}")

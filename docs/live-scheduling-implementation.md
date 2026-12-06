@@ -46,13 +46,10 @@ conflicting and revision-gapped batches. Registration retains version 0 and null
 unit command time. Replaying audit history requires privileged authority; it does
 not recheck live execution permissions.
 
-**Distribution:** the published `0.1.0.pre.3` RubyGems prerelease predates this
-coordinator. This source tree carries `RBBB::VERSION = "0.2.0.pre.1"`
-(`SPECIFICATION_VERSION = "0.2.0-draft"`), while `0.1.0.pre.3` remains the
-latest published RubyGems prerelease. Pin a reviewed source commit (and the
-`ruby/engine` gemspec), or wait for a separately approved prerelease. The SQLite
-examples are repository files, not gem contents; they require the development
-`sqlite3` dependency.
+**Distribution:** `rbbb` `0.2.0` (`SPECIFICATION_VERSION = "0.2.0-draft"`)
+includes this coordinator; the legacy `0.1.0.pre.3` RubyGems prerelease does
+not. The SQLite examples are repository files, not gem contents; they require
+the development `sqlite3` dependency.
 
 ## Durable host and authorized snapshots
 

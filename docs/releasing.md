@@ -1,6 +1,6 @@
 # Release process
 
-RBBB publishes the Ruby evaluation gem through GitHub Actions and RubyGems
+RBBB publishes the Ruby gem through GitHub Actions and RubyGems
 trusted publishing. The workflow receives a short-lived, gem-scoped credential
 through OpenID Connect; the repository must never store a RubyGems API key.
 
@@ -40,7 +40,8 @@ into the gem's trusted publisher and adds the maintainer as an owner.
      uploads the exact published `.gem` artifact.
    - `github-release` (`contents: write`, `release` environment): attaches that
      exact `.gem` artifact and SHA-256 checksum to the matching GitHub release
-     (marking pre-1.0 builds as prereleases with a pre-1.0 compatibility notice).
+     (marking RubyGems prerelease versions as GitHub prereleases and noting
+     pre-1.0 compatibility expectations).
 8. Read back the RubyGems version, owners, metadata links, installed package,
    GitHub release, artifact checksum, and tag target.
 

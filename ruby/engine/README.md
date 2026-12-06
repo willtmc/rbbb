@@ -5,7 +5,7 @@ specification.
 
 > [!NOTE]
 > This engine is used in production for live timed online auctions. It is still
-> pre-1.0 (`0.2.0.pre.1`), so breaking changes may still occur between minor
+> pre-1.0 (`0.2.0`), so breaking changes may still occur between minor
 > versions; embedding applications remain responsible for persistence,
 > networking, authentication, and operations.
 
@@ -116,11 +116,11 @@ never carries a bidder, leader, or winner identity, a maximum, the reserve
 amount, or audit history; serve it rather than hand-rolling a projection
 from the aggregate.
 
-## Initial closing schedule planning (unreleased)
+## Initial closing schedule planning
 
 `RBBB::InitialClosingSchedule.plan` implements the scoped
-[RFC 0002](../../rfcs/0002-initial-closing-schedules.md) initial planner in this
-checkout. It is not included in the published `0.1.0.pre.3` artifact.
+[RFC 0002](../../rfcs/0002-initial-closing-schedules.md) initial planner
+(included in `0.2.0`; not present in the legacy `0.1.0.pre.3` artifact).
 
 ```ruby
 plan = RBBB::InitialClosingSchedule.plan(
@@ -140,7 +140,7 @@ This computes a plan only. It cannot change a live auction or provide linked
 soft-close behavior to independent RFC 0001 engines. Live group coordination
 and proxy-adjustment scheduling rules require separate implementation.
 
-## Shared closing clock (unreleased)
+## Shared closing clock
 
 `RBBB::SharedClosingClock` is the scoped [RFC 0003](../../rfcs/0003-shared-closing-clock.md)
 clock component for a fixed set of units:
@@ -167,9 +167,9 @@ receipts. `due?` only indicates that the common deadline has arrived; it does no
 close outcomes. Live regrouping and group transaction/recovery work are separate.
 See the [component contract](../../specification/shared-closing-clock.md).
 
-## Live scheduling coordinator (unreleased reference implementation)
+## Live scheduling coordinator
 
-Explicitly require `rbbb/live_scheduling` from a reviewed source checkout for
+Explicitly require `rbbb/live_scheduling` for
 RFC 0004 linked-group edits, bidding/extension, atomic closing, registration,
 operator mutations and complete privileged replay. The SQLite reference host
 orders every mutation with durable receipts/events/outbox. Trusted admission,
@@ -181,34 +181,34 @@ crash/restore and snapshot recovery cases execute in the test suite. See the
 [implementation, acceptance and migration guide](../../docs/live-scheduling-implementation.md)
 for precise API and evidence. Deployment certification remains separate.
 
-The published `0.1.0.pre.3` RubyGems prerelease does not contain this
-coordinator. Source currently carries `RBBB::VERSION = "0.2.0.pre.1"`
-(`SPECIFICATION_VERSION = "0.2.0-draft"`), which has not yet been published to
-RubyGems.org: pin a reviewed source commit (as current production deployments
-do), or wait for a separately approved prerelease. Passing the reference suite
-verifies engine behavior only; embedding deployments remain responsible for
-persistence, authentication, concurrency, and operations.
+`rbbb` `0.2.0` (`SPECIFICATION_VERSION = "0.2.0-draft"`) includes this
+coordinator; the legacy `0.1.0.pre.3` prerelease does not. Passing the
+reference suite verifies engine behavior only; embedding deployments remain
+responsible for persistence, authentication, concurrency, and operations.
 
 ## Install the Ruby gem
 
-Current `0.2` deployments pin a reviewed source commit with Bundler (referencing
-`glob: "ruby/engine/*.gemspec"`) or build locally from source (not yet published
-to RubyGems.org):
+`rbbb` has no runtime dependencies and supports Ruby 3.2 and newer. Install
+`0.2.0` from RubyGems.org:
+
+```sh
+gem install rbbb --version 0.2.0
+ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
+```
+
+Or add it to your `Gemfile`:
+
+```ruby
+gem "rbbb", "~> 0.2.0"
+```
+
+To build directly from a source checkout:
 
 ```sh
 cd ruby/engine
 bundle exec rake package:verify
 gem build rbbb.gemspec
-gem install ./rbbb-0.2.0.pre.1.gem
-ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
-```
-
-The published `0.1.0.pre.3` prerelease on RubyGems.org is a legacy `0.1`
-package that predates the fixed ladder and live scheduling coordinator. It has
-no runtime dependencies and supports Ruby 3.2 and newer:
-
-```sh
-gem install rbbb --version 0.1.0.pre.3
+gem install ./rbbb-0.2.0.gem
 ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
 ```
 
@@ -223,7 +223,7 @@ the same `.gem` artifact and its SHA-256 checksum.
 
 The installed package exposes its implementation version, claimed
 specification version, and release status as `RBBB::VERSION`,
-`RBBB::SPECIFICATION_VERSION`, and `RBBB::RELEASE_STATUS`. Prerelease `0.x`
+`RBBB::SPECIFICATION_VERSION`, and `RBBB::RELEASE_STATUS`. Pre-1.0 (`0.x`)
 versions do not carry a 1.0 backward-compatibility guarantee.
 
 ## Development
