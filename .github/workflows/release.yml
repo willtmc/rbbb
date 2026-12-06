@@ -115,15 +115,16 @@ jobs:
           test -f "$gem_file"
           checksum="$(sha256sum "$gem_file" | cut -d ' ' -f 1)"
           notes_file="$RUNNER_TEMP/rbbb-release-notes.md"
+          is_prerelease="$(ruby -e 'print Gem::Version.new(ARGV[0]).prerelease?' "$version")"
           release_flags=()
-          if [[ "$release_status" != "stable" ]]; then
+          if [[ "$is_prerelease" == "true" ]]; then
             release_flags+=(--prerelease)
           fi
           {
-            echo "${release_status^} package for the RBBB Ruby reference engine."
+            echo "RBBB Ruby reference engine ${version} (${release_status})."
             if [[ "$release_status" != "stable" ]]; then
               echo
-              echo "Not production ready; do not use it to accept or resolve live bids."
+              echo "Pre-1.0 release; breaking changes may still occur between minor versions before 1.0."
             fi
             echo
             echo "SHA-256: \`$checksum\`"
@@ -134,5 +135,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             "${release_flags[@]}" \
-            --title "RBBB ${version} — ${release_status} build" \
+            --title "RBBB ${version}" \
             --notes-file "$notes_file"

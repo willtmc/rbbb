@@ -8,10 +8,11 @@ Gem::Specification.new do |spec|
   spec.authors = ["R Triple B contributors"]
   spec.email = ["will@mclemoreauction.com"]
 
-  spec.summary = "Experimental Ruby reference engine for deterministic auction bidding"
+  spec.summary = "Pure-Ruby reference engine for deterministic auction bidding"
   spec.description = <<~DESCRIPTION.strip
-    An evaluation build of the pure-Ruby reference implementation for the
-    language-neutral RBBB bidding specification. It is not production ready.
+    Pure-Ruby reference implementation of the language-neutral RBBB auction
+    bidding specification. Pre-1.0; used in production for live timed online
+    auctions.
   DESCRIPTION
   spec.homepage = "https://github.com/willtmc/rbbb"
   spec.license = "MIT"
