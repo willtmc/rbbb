@@ -7,6 +7,16 @@ versioned artifacts.
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-08
+
+Patch release for the `0.2.0-draft` Ruby reference engine.
+
+- Fix operator void replay when an authorization history contains a `place_bid`
+  entry whose fixed-ladder executable maximum falls below
+  `opening_minor_units` (`#70`). `Engine#replay_authorizations` now skips
+  sub-opening entries instead of inserting zero-executable positions that caused
+  ladder state validation to fail when voiding the leader.
+
 ## 0.2.0 — 2026-12-06
 
 First `0.2` release (`0.2.0-draft` specification, incompatible with `0.1.0-draft`),
