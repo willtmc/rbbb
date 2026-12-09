@@ -6,7 +6,7 @@ Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fi
 
 > [!NOTE]
 > RBBB is used in production for live timed online auctions. The specification
-> and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.0`), so breaking
+> and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.1`), so breaking
 > changes may still occur between minor versions; embedding applications remain
 > responsible for persistence, authentication, concurrency, and operations.
 
@@ -78,7 +78,7 @@ See [ROADMAP.md](ROADMAP.md), [docs/architecture.md](docs/architecture.md), and
 The reference engine is published on RubyGems.org as the pre-1.0 `rbbb` gem:
 
 ```sh
-gem install rbbb --version 0.2.0
+gem install rbbb --version 0.2.1
 ```
 
 Or in a `Gemfile`:
@@ -93,7 +93,7 @@ To build directly from source instead:
 cd ruby/engine
 bundle exec rake package:verify
 gem build rbbb.gemspec
-gem install ./rbbb-0.2.0.gem
+gem install ./rbbb-0.2.1.gem
 ```
 
 A legacy `0.1` prerelease (`0.1.0.pre.3`, predating the fixed ladder and live

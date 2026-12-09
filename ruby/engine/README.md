@@ -5,7 +5,7 @@ specification.
 
 > [!NOTE]
 > This engine is used in production for live timed online auctions. It is still
-> pre-1.0 (`0.2.0`), so breaking changes may still occur between minor
+> pre-1.0 (`0.2.1`), so breaking changes may still occur between minor
 > versions; embedding applications remain responsible for persistence,
 > networking, authentication, and operations.
 
@@ -189,10 +189,10 @@ responsible for persistence, authentication, concurrency, and operations.
 ## Install the Ruby gem
 
 `rbbb` has no runtime dependencies and supports Ruby 3.2 and newer. Install
-`0.2.0` from RubyGems.org:
+`0.2.1` from RubyGems.org:
 
 ```sh
-gem install rbbb --version 0.2.0
+gem install rbbb --version 0.2.1
 ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
 ```
 
@@ -208,7 +208,7 @@ To build directly from a source checkout:
 cd ruby/engine
 bundle exec rake package:verify
 gem build rbbb.gemspec
-gem install ./rbbb-0.2.0.gem
+gem install ./rbbb-0.2.1.gem
 ruby -rrbbb -e 'puts [RBBB::VERSION, RBBB::SPECIFICATION_VERSION, RBBB::RELEASE_STATUS].join(" ")'
 ```
 
