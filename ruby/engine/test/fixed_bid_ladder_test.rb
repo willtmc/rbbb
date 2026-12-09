@@ -176,6 +176,62 @@ class FixedBidLadderTest < Minitest::Test
     assert_raises(RBBB::InvalidState) { @engine.decide(state, command(bidder_id: "b", maximum_minor_units: 30000)) }
   end
 
+  def test_operator_void_ignores_sub_opening_seeded_entries_on_replay
+    seeded = RBBB::State.from_h(
+      @engine.initial_state.to_h.merge(
+        "version" => 2,
+        "leader_id" => "a",
+        "standing_minor_units" => 1000,
+        "next_required_minor_units" => 1200,
+        "positions" => {
+          "a" => {"maximum_minor_units" => 1200, "executable_maximum_minor_units" => 1200, "priority" => 1, "executed_minor_units" => 1000},
+          "b" => {"maximum_minor_units" => 800, "executable_maximum_minor_units" => 0, "priority" => 2, "executed_minor_units" => 0}
+        },
+        "authorization_history" => [
+          {"type" => "place_bid", "bid_id" => "seed-1", "bidder_id" => "a", "maximum_minor_units" => 1200, "priority" => 1},
+          {"type" => "place_bid", "bid_id" => "seed-2", "bidder_id" => "b", "maximum_minor_units" => 800, "priority" => 2}
+        ]
+      )
+    )
+    decision = @engine.decide(seeded, command("void_bid", bid_id: "seed-1", operator_id: "operator", reason: "Synthetic correction", notification_policy: "affected"))
+    assert decision.accepted?, decision.inspect
+    after = @engine.apply(seeded, decision.events)
+    assert_nil after.leader_id
+    assert_nil after.standing_minor_units
+    assert_equal 1000, after.next_required_minor_units
+    assert_empty after.positions
+    restored = @engine.restore(decision.events.first)
+    assert_equal after.to_h, restored.to_h
+  end
+
+  def test_operator_void_promotes_executable_runner_up_past_sub_opening_entries
+    seeded = RBBB::State.from_h(
+      @engine.initial_state.to_h.merge(
+        "version" => 3,
+        "leader_id" => "a",
+        "standing_minor_units" => 1400,
+        "next_required_minor_units" => 1600,
+        "positions" => {
+          "a" => {"maximum_minor_units" => 2000, "executable_maximum_minor_units" => 2000, "priority" => 1, "executed_minor_units" => 1400},
+          "b" => {"maximum_minor_units" => 800, "executable_maximum_minor_units" => 0, "priority" => 2, "executed_minor_units" => 0},
+          "c" => {"maximum_minor_units" => 1200, "executable_maximum_minor_units" => 1200, "priority" => 3, "executed_minor_units" => 1200}
+        },
+        "authorization_history" => [
+          {"type" => "place_bid", "bid_id" => "seed-1", "bidder_id" => "a", "maximum_minor_units" => 2000, "priority" => 1},
+          {"type" => "place_bid", "bid_id" => "seed-2", "bidder_id" => "b", "maximum_minor_units" => 800, "priority" => 2},
+          {"type" => "place_bid", "bid_id" => "seed-3", "bidder_id" => "c", "maximum_minor_units" => 1200, "priority" => 3}
+        ]
+      )
+    )
+    decision = @engine.decide(seeded, command("void_bid", bid_id: "seed-1", operator_id: "operator", reason: "Synthetic correction", notification_policy: "affected"))
+    assert decision.accepted?, decision.inspect
+    after = @engine.apply(seeded, decision.events)
+    assert_equal "c", after.leader_id
+    assert_equal 1000, after.standing_minor_units
+    assert_equal 1200, after.next_required_minor_units
+    assert_equal ["c"], after.positions.keys
+  end
+
   def test_numeric_ceiling_does_not_create_a_cut_bid
     bid("a", RBBB::MAX_SAFE_INTEGER)
     bid("b", RBBB::MAX_SAFE_INTEGER)

@@ -645,6 +645,11 @@ module RBBB
         if entry.fetch("type") == "place_bid"
           next if voided_bid_ids.include?(entry.fetch("bid_id"))
 
+          executable = configuration.bid_ladder.floor(maximum)
+          # A bid whose maximum floors below the opening rung has zero
+          # executable authority and cannot stand on replay.
+          next if executable < configuration.opening_minor_units
+
           existing = positions[bidder_id]
           # A later bid can sit below this bidder's executed amount in the
           # replayed order. Like a reduction, it cannot cross that floor.
@@ -652,11 +657,11 @@ module RBBB
 
           positions[bidder_id] = {
             "maximum_minor_units" => maximum,
-            "executable_maximum_minor_units" => configuration.bid_ladder.floor(maximum),
+            "executable_maximum_minor_units" => executable,
             "priority" => position_priority(existing, maximum, entry.fetch("priority")),
             "executed_minor_units" => existing&.fetch("executed_minor_units") || 0
           }
-          unless existing && existing.fetch("executable_maximum_minor_units") == configuration.bid_ladder.floor(maximum)
+          unless existing && existing.fetch("executable_maximum_minor_units") == executable
             snapshot = price_positions(positions, reserve_minor_units, bidder_id, snapshot)
           end
           apply_executions!(positions, snapshot)
