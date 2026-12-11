@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rbbb-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/rbbb-logo.svg">
+    <img alt="RBBB" src="docs/assets/rbbb-logo.svg" width="320">
+  </picture>
+</p>
+
 # R Triple B
 
 Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fixed-bid-ladder.md) (0.2.0-draft).
