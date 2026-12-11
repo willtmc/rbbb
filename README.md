@@ -51,10 +51,10 @@ Clone the repository and run the end-to-end bidding + replay verification demo
 ruby -I ruby/engine/lib examples/quickstart_replay.rb
 ```
 
-It runs competing bids with an odd maximum (`$249.00` on a `$10`/`$25` fixed
-ladder), triggers two 5-minute soft-close extensions, closes the lot, and
-replays the entire command log into a fresh engine to prove exact state and
-event equality.
+It runs four sample lots through competing bids — including an odd maximum
+(`$249.00` on a `$10`/`$25` fixed ladder) and 5-minute soft-close extensions —
+closes every lot, and replays each command log into a fresh engine to prove
+exact state and event equality.
 
 To run the full specification validation and conformance suite:
 
