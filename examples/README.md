@@ -15,6 +15,7 @@ require the development `sqlite3` gem installed by `bundle install` in
 
 | File | Dependencies | Summary |
 | --- | --- | --- |
+| [`quickstart_replay.rb`](quickstart_replay.rb) | Pure Ruby (`rbbb` only) | 5-minute end-to-end walkthrough: fixed bid ladder, odd maximum, soft-close extensions, lot close, and full deterministic replay verification. Run with `ruby -Iruby/engine/lib examples/quickstart_replay.rb`. |
 | [`fixed_bid_ladder.rb`](fixed_bid_ladder.rb) | Pure Ruby (`rbbb` only) | Standalone script demonstrating RFC 0005 fixed-ladder execution and the private `maximum_not_fully_executable` bidder notice. Run with `ruby -Iruby/engine/lib examples/fixed_bid_ladder.rb`. |
 | [`shared_group_host.rb`](shared_group_host.rb) | Pure Ruby (`rbbb` only) | Process-local reference host composing engine bids with `RBBB::SharedClosingClock` (RFC 0003), request serialization, and retry receipts. Guide: [`shared-group-host.md`](shared-group-host.md). |
 | [`durable_shared_group_host.rb`](durable_shared_group_host.rb) | `sqlite3` (dev) | SQLite-backed durable shared-group host retaining bids, shared clock results, retry receipts, atomic group closing, and restart-safe public result delivery acknowledgments across process restarts. Guide: [`durable-shared-group-host.md`](durable-shared-group-host.md). |

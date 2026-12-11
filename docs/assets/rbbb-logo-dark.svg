@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 256" role="img" aria-label="RBBB">
+  <defs>
+    <mask id="ribs" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <path d="M100.3 81.5 L45.3 49.7 M109.5 72.3 L77.7 17.3" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#ribs)">
+    <path d="M122 94 H52 A70 70 0 0 1 122 24 Z" fill="#F3EFE7" stroke="#F3EFE7" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <path d="M52 112 H192 A70 70 0 0 1 52 112 Z" fill="#F3EFE7" stroke="#F3EFE7" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M190 108 L222 60" fill="none" stroke="#F3EFE7" stroke-width="12" stroke-linecap="round"/>
+  <rect x="-22" y="-11" width="44" height="22" rx="6" transform="translate(222 60) rotate(33.7)" fill="#F3EFE7"/>
+  <g fill="none" stroke="#F3EFE7" stroke-width="13">
+    <circle cx="82" cy="214" r="19.5"/>
+    <circle cx="162" cy="214" r="19.5"/>
+  </g>
+  <path d="M33.5 121.3 A89 89 0 0 0 57.5 173.3" fill="none" stroke="#E5482D" stroke-width="14" stroke-linecap="round"/>
+  <g fill="none" stroke="#F3EFE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M304 184 V72 H340 a28 28 0 0 1 0 56 H304 M336 128 L372 184"/>
+    <path d="M412 72 V184 M412 72 H446 a26 26 0 0 1 0 52 H412 M412 124 H450 a30 30 0 0 1 0 60 H412"/>
+    <path d="M520 72 V184 M520 72 H554 a26 26 0 0 1 0 52 H520 M520 124 H558 a30 30 0 0 1 0 60 H520"/>
+    <path d="M628 72 V184 M628 72 H662 a26 26 0 0 1 0 52 H628 M628 124 H666 a30 30 0 0 1 0 60 H628"/>
+  </g>
+</svg>

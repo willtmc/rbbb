@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/rbbb-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/rbbb-logo.svg">
+    <img alt="RBBB" src="docs/assets/rbbb-logo.svg" width="320">
+  </picture>
+</p>
+
 # R Triple B
 
 Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fixed-bid-ladder.md) (0.2.0-draft).
@@ -5,7 +13,9 @@ Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fi
 **A deterministic, auditable auction bidding engine.**
 
 > [!NOTE]
-> RBBB is used in production for live timed online auctions. The specification
+> RBBB runs in production on live online auctions at
+> [mclemoreauction.com](https://www.mclemoreauction.com/) (real estate,
+> commercial equipment, vehicles, estates, and surplus). The specification
 > and Ruby gem are still pre-1.0 (`0.2.0-draft` / `0.2.1`), so breaking
 > changes may still occur between minor versions; embedding applications remain
 > responsible for persistence, authentication, concurrency, and operations.
@@ -22,13 +32,43 @@ The first milestone is deliberately narrow: deterministic, timed online proxy
 bidding with a complete audit trail. Future auction formats will be proposed
 through RFCs rather than added as customer-specific hooks.
 
-## Why this project exists
+## Why this project exists (and why it is MIT-licensed)
 
-Auction behavior is full of deceptively important edge cases. When two systems
-receive the same ordered commands under the same configuration, they should
-reach the same result and explain why. RBBB aims to make those rules explicit,
-portable, testable, and open to domain experts—not merely buried in one
-application's code.
+Auction behavior is full of deceptively important edge cases — tie-breaking,
+odd maxima against fixed increments, soft-close extensions, linked closing
+groups, and bid voids. In most auction software those rules live undocumented
+inside a vendor black box.
+
+When two systems receive the same ordered commands under the same
+configuration, they should reach the same result and explain why. RBBB makes
+those rules explicit, portable, mathematically replayable from the command log,
+and open to the whole industry under the MIT license — not as a SaaS funnel,
+but as a shared standard so auctioneers, buyers, courts, and software builders
+do not have to re-invent or re-discover every corner case alone.
+
+For a live example of pairing RBBB's deterministic receipts and retry semantics
+with clear buyer-facing rules for AI assistants, see
+[mclemoreauction.com/agents.md](https://www.mclemoreauction.com/agents.md).
+
+## 5-minute quickstart
+
+Clone the repository and run the end-to-end bidding + replay verification demo
+(pure Ruby, zero external dependencies):
+
+```sh
+ruby -I ruby/engine/lib examples/quickstart_replay.rb
+```
+
+It runs four sample lots through competing bids — including an odd maximum
+(`$249.00` on a `$10`/`$25` fixed ladder) and 5-minute soft-close extensions —
+closes every lot, and replays each command log into a fresh engine to prove
+exact state and event equality.
+
+To run the full specification validation and conformance suite:
+
+```sh
+rake
+```
 
 ## Project shape
 
