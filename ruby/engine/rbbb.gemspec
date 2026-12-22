@@ -5,7 +5,7 @@ require_relative "lib/rbbb/version"
 Gem::Specification.new do |spec|
   spec.name = "rbbb"
   spec.version = RBBB::VERSION
-  spec.authors = ["R Triple B contributors"]
+  spec.authors = ["RBBB contributors"]
   spec.email = ["will@mclemoreauction.com"]
 
   spec.summary = "Pure-Ruby reference engine for deterministic auction bidding"

@@ -1,4 +1,4 @@
-# Contributing to R Triple B
+# Contributing to RBBB
 
 RBBB needs both software expertise and auction-domain expertise. You do not
 need to write Ruby to make a meaningful contribution.

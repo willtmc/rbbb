@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-# R Triple B
+# RBBB
 
 Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fixed-bid-ladder.md) (0.2.0-draft).
 
@@ -20,7 +20,7 @@ Current pricing: [fixed bid ladder, odd maxima and no cut bids](specification/fi
 > changes may still occur between minor versions; embedding applications remain
 > responsible for persistence, authentication, concurrency, and operations.
 
-R Triple B is an open-source project for specifying and implementing auction
+RBBB is an open-source project for specifying and implementing auction
 bidding behavior. The project separates the behavior of the standard from the
 language used by any one implementation:
 
