@@ -29,6 +29,10 @@ jobs:
         run: ruby scripts/validate_documents.rb
       - name: Run fixed bid ladder example
         run: ruby -Iruby/engine/lib examples/fixed_bid_ladder.rb
+      - name: Run 5-minute replay quickstart
+        run: ruby -Iruby/engine/lib examples/quickstart_replay.rb
+      - name: Verify language-neutral JSON conformance runner
+        run: ruby conformance/run.rb -- ruby -Iruby/engine/lib examples/json_stdio_engine.rb
 
   test:
     name: Ruby ${{ matrix.ruby }}

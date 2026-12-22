@@ -70,6 +70,20 @@ To run the full specification validation and conformance suite:
 rake
 ```
 
+### Using RBBB from Python, Node.js, Go, or PHP
+
+You do not need a Ruby application to test against the RBBB conformance suite
+or call the reference engine. See the
+[language-neutral JSON conformance & integration quickstart](conformance/QUICKSTART.md):
+
+- **Test your own engine** against all 44 timed-proxy scenarios over JSON
+  `stdin`/`stdout` (`ruby conformance/run.rb -- <your-engine-command>`) or
+  export the resolved suite to JSON (`ruby conformance/run.rb --dump-json`).
+- **Wrap the reference engine** via the zero-dependency NDJSON worker
+  ([`examples/json_stdio_engine.rb`](examples/json_stdio_engine.rb)) or the
+  loopback HTTP JSON sidecar
+  ([`examples/json_http_sidecar.rb`](examples/json_http_sidecar.rb)).
+
 ## Project shape
 
 ```text
