@@ -2,7 +2,7 @@
 
 require_relative "rbbb/version"
 
-# Namespace for the R Triple B Ruby reference implementation.
+# Namespace for the RBBB Ruby reference implementation.
 module RBBB
   # Largest integer any RFC 0001 field may carry: 2**53 - 1. It is the largest
   # integer that is exact in all of JSON, IEEE 754 doubles, and 64-bit
